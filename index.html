@@ -4,10 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calculadora Flex — Cronos 1.8</title>
-  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <style>
     :root {
-      --bg: #090d16;
+      --bg: #070b12;
       --card: #151e32;
       --card-alt: #0b1220;
       --text: #f8fafc;
@@ -27,94 +26,19 @@
     }
 
     body {
-      background: linear-gradient(180deg, #070b12 0%, #0f172a 100%);
+      background: linear-gradient(180deg, var(--bg) 0%, #0f172a 100%);
       color: var(--text);
       min-height: 100vh;
-      padding: 14px;
+      padding: 12px;
       display: flex;
       justify-content: center;
     }
 
-    .container {
+    .app {
       width: 100%;
-      max-width: 920px;
+      max-width: 680px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
-    }
-
-    header {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    header h1 {
-      font-size: 1.35rem;
-      line-height: 1.25;
-      color: var(--accent);
-    }
-
-    header p {
-      font-size: 0.95rem;
-      line-height: 1.4;
-      color: var(--muted);
-    }
-
-    .badge {
-      align-self: flex-start;
-      background: rgba(56, 189, 248, 0.14);
-      color: var(--accent);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 600;
-    }
-
-    /* Resultado no topo no celular para leitura imediata na bomba */
-    .results {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .metric {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px 10px;
-      text-align: center;
-    }
-
-    .metric span {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-      font-weight: 500;
-    }
-
-    .metric strong {
-      font-size: 1.5rem;
-      letter-spacing: -0.02em;
-    }
-
-    .metric.gas { border-color: rgba(245, 158, 11, 0.4); }
-    .metric.eth { border-color: rgba(16, 185, 129, 0.4); }
-    .metric.tot { border-color: rgba(56, 189, 248, 0.4); }
-
-    .metric.gas strong { color: var(--gas); }
-    .metric.eth strong { color: var(--eth); }
-    .metric.tot strong { color: var(--accent); }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
       gap: 14px;
     }
 
@@ -125,8 +49,37 @@
       padding: 18px;
     }
 
-    .card h2 {
-      font-size: 1.12rem;
+    header.card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      line-height: 1.25;
+      color: var(--accent);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    h2 {
+      font-size: 1.15rem;
       margin-bottom: 14px;
       color: #f1f5f9;
     }
@@ -135,23 +88,26 @@
       margin-bottom: 14px;
     }
 
-    label {
-      display: block;
-      font-size: 0.95rem;
-      color: #cbd5e1;
-      margin-bottom: 7px;
-      font-weight: 500;
+    .form-group:last-of-type {
+      margin-bottom: 16px;
     }
 
-    /* 16px evita zoom automático no celular e melhora leitura */
+    label {
+      display: block;
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: #cbd5e1;
+      margin-bottom: 7px;
+    }
+
     input[type="number"],
     select {
       width: 100%;
-      min-height: 48px;
+      min-height: 50px;
       background: var(--card-alt);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 11px 14px;
+      padding: 12px 14px;
       border-radius: 12px;
       font-size: 16px;
       outline: none;
@@ -161,6 +117,12 @@
     select:focus {
       border-color: var(--accent);
       box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
     }
 
     .quick-pills {
@@ -175,8 +137,8 @@
       color: #e2e8f0;
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 8px 12px;
-      font-size: 0.88rem;
+      padding: 9px 14px;
+      font-size: 0.9rem;
       font-weight: 600;
       cursor: pointer;
     }
@@ -186,89 +148,65 @@
       border-color: var(--accent);
     }
 
-    .dropzone {
-      border: 2px dashed #3b4f6b;
-      border-radius: 14px;
-      padding: 22px 16px;
-      text-align: center;
-      background: var(--card-alt);
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .dropzone:active,
-    .dropzone:hover {
-      border-color: var(--accent);
-    }
-
-    .dropzone p {
-      font-size: 1rem;
-      color: #e2e8f0;
-      line-height: 1.4;
-    }
-
-    .dropzone small {
-      display: block;
-      margin-top: 6px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .preview-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
-      gap: 10px;
-      margin-top: 12px;
-    }
-
-    .preview-grid img {
+    .btn-primary {
       width: 100%;
-      height: 92px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-    }
-
-    .btn {
-      width: 100%;
-      min-height: 50px;
+      min-height: 52px;
       padding: 13px 16px;
       border: none;
       border-radius: 12px;
+      background: var(--accent);
+      color: #06253b;
       font-size: 1rem;
       font-weight: 700;
       cursor: pointer;
-      transition: 0.15s;
     }
 
-    .btn:active {
+    .btn-primary:active {
       transform: scale(0.99);
     }
 
-    .btn-primary {
-      background: var(--accent);
-      color: #06253b;
+    .results {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .btn-secondary {
-      background: #283548;
-      color: #f8fafc;
-      margin-top: 12px;
+    .metric {
+      background: var(--card-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
     }
 
-    .status-ocr {
-      font-size: 0.92rem;
-      color: var(--accent);
-      margin-top: 10px;
-      min-height: 20px;
-      line-height: 1.45;
+    .metric span {
+      font-size: 1rem;
+      font-weight: 600;
+      color: #cbd5e1;
     }
+
+    .metric strong {
+      font-size: 1.7rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .metric.gas { border-color: rgba(245, 158, 11, 0.45); }
+    .metric.eth { border-color: rgba(16, 185, 129, 0.45); }
+    .metric.tot { border-color: rgba(56, 189, 248, 0.45); }
+
+    .metric.gas strong { color: var(--gas); }
+    .metric.eth strong { color: var(--eth); }
+    .metric.tot strong { color: var(--accent); }
 
     .bar-wrap {
       margin-top: 14px;
       background: var(--card-alt);
       border-radius: 999px;
-      height: 18px;
+      height: 20px;
       overflow: hidden;
       display: flex;
       border: 1px solid var(--border);
@@ -277,187 +215,131 @@
     .bar-gas {
       background: var(--gas);
       height: 100%;
-      transition: width 0.3s;
+      transition: width 0.25s;
     }
 
     .bar-eth {
       background: var(--eth);
       height: 100%;
-      transition: width 0.3s;
+      transition: width 0.25s;
     }
 
     .notes {
       margin-top: 14px;
       background: var(--card-alt);
       border-left: 4px solid var(--accent);
-      padding: 14px;
+      padding: 14px 16px;
       border-radius: 10px;
-      font-size: 0.96rem;
+      font-size: 0.98rem;
       color: #e2e8f0;
-      line-height: 1.55;
+      line-height: 1.6;
     }
 
-    /* Ajustes específicos para telas de celular */
-    @media (max-width: 768px) {
-      body {
-        padding: 12px;
-      }
-
-      .grid-2 {
+    @media (max-width: 480px) {
+      .row-2 {
         grid-template-columns: 1fr;
-      }
-
-      .results {
-        grid-template-columns: 1fr;
-        gap: 10px;
-      }
-
-      .metric {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 16px 18px;
-        text-align: left;
-      }
-
-      .metric span {
-        margin-bottom: 0;
-        font-size: 1rem;
-      }
-
-      .metric strong {
-        font-size: 1.65rem;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <header>
-      <div>
-        <h1>Calculadora Flex — Fiat Cronos 1.8</h1>
-        <p>Digite os valores, envie fotos do painel ou use os atalhos para encher o tanque.</p>
-      </div>
-      <span class="badge">Tanque: 48 L • Alvo: 15 L Gas / 33 L Etanol</span>
+  <main class="app">
+    <header class="card">
+      <h1>Calculadora Flex — Fiat Cronos 1.8</h1>
+      <p class="subtitle">Digite os dados do tanque para calcular quanto colocar de cada combustível até encher.</p>
+      <span class="badge" id="badgeTopo">Tanque: 48 L • Alvo: 15 L Gas / 33 L Etanol</span>
     </header>
 
-    <!-- Resultado em destaque no topo para leitura fácil no celular -->
-    <section class="results" aria-label="Resultado do abastecimento">
-      <div class="metric gas">
-        <span>Colocar de Gasolina</span>
-        <strong id="resGasolina">-- L</strong>
+    <section class="card" aria-label="Dados do tanque">
+      <h2>1. Dados do Tanque</h2>
+
+      <div class="form-group">
+        <label for="tanqueTotal">Capacidade total do tanque (Litros)</label>
+        <input type="number" id="tanqueTotal" value="48" step="0.5" min="1" max="200" oninput="calcularAbastecimento()" />
       </div>
-      <div class="metric eth">
-        <span>Colocar de Etanol</span>
-        <strong id="resEtanol">-- L</strong>
+
+      <div class="form-group">
+        <label for="gasAlvo">Meta de Gasolina no tanque cheio (Litros)</label>
+        <input type="number" id="gasAlvo" value="15" step="0.5" min="0" max="200" oninput="calcularAbastecimento()" />
+        <div class="quick-pills">
+          <button type="button" class="pill-btn" onclick="definirGasAlvo(15)">15 L Gasolina</button>
+          <button type="button" class="pill-btn" onclick="definirGasAlvo(24)">50/50 (24 L)</button>
+          <button type="button" class="pill-btn" onclick="definirGasAlvo(48)">100% Gasolina</button>
+        </div>
       </div>
-      <div class="metric tot">
-        <span>Total a Abastecer</span>
-        <strong id="resTotal">-- L</strong>
+
+      <div class="form-group">
+        <label for="metodoEstimativa">Como estimar o combustível atual?</label>
+        <select id="metodoEstimativa" onchange="alternarCampos()">
+          <option value="reserva">Último traço / Reserva baixa (~7,5 L)</option>
+          <option value="autonomia">Pela Autonomia (km) e Consumo (km/l)</option>
+          <option value="barras">Por traços do marcador (0 a 8)</option>
+          <option value="manual">Digitar litros restantes manualmente</option>
+        </select>
       </div>
+
+      <div id="campoAutonomia" class="row-2" style="display:none;">
+        <div class="form-group">
+          <label for="autonomiaKm">Autonomia (km)</label>
+          <input type="number" id="autonomiaKm" value="160" step="1" min="0" oninput="calcularAbastecimento()" />
+        </div>
+        <div class="form-group">
+          <label for="consumoKml">Média (km/l)</label>
+          <input type="number" id="consumoKml" value="6.8" step="0.1" min="0.1" oninput="calcularAbastecimento()" />
+        </div>
+      </div>
+
+      <div id="campoBarras" class="form-group" style="display:none;">
+        <label for="barrasAtuais">Traços acesos no marcador (0 a 8)</label>
+        <input type="number" id="barrasAtuais" value="1" step="0.5" min="0" max="8" oninput="calcularAbastecimento()" />
+      </div>
+
+      <div id="campoManual" class="form-group" style="display:none;">
+        <label for="litrosRestantes">Litros restantes estimados (L)</label>
+        <input type="number" id="litrosRestantes" value="7.5" step="0.5" min="0" max="200" oninput="calcularAbastecimento()" />
+      </div>
+
+      <button class="btn-primary" type="button" onclick="calcularAbastecimento()">
+        Atualizar Cálculo
+      </button>
     </section>
 
-    <div class="grid-2">
-      <!-- Dados e Digitação -->
-      <div class="card">
-        <h2>Dados do Tanque</h2>
+    <section class="card" aria-label="Resultado do abastecimento">
+      <h2>2. Quanto Colocar para Encher</h2>
 
-        <div class="form-group">
-          <label for="tanqueTotal">Capacidade total do tanque (Litros)</label>
-          <input type="number" id="tanqueTotal" value="48" step="0.5" min="20" max="100" oninput="calcularAbastecimento()" />
+      <div class="results">
+        <div class="metric gas">
+          <span>Colocar de Gasolina</span>
+          <strong id="resGasolina">-- L</strong>
         </div>
-
-        <div class="form-group">
-          <label for="gasAlvo">Meta de Gasolina no tanque cheio (Litros)</label>
-          <input type="number" id="gasAlvo" value="15" step="0.5" min="0" max="48" oninput="calcularAbastecimento()" />
-          <div class="quick-pills">
-            <button type="button" class="pill-btn" onclick="definirGasAlvo(15)">15 L Gasolina</button>
-            <button type="button" class="pill-btn" onclick="definirGasAlvo(24)">50/50 (24 L)</button>
-            <button type="button" class="pill-btn" onclick="definirGasAlvo(48)">100% Gasolina</button>
-          </div>
+        <div class="metric eth">
+          <span>Colocar de Etanol</span>
+          <strong id="resEtanol">-- L</strong>
         </div>
-
-        <div class="form-group">
-          <label for="metodoEstimativa">Como estimar o combustível atual?</label>
-          <select id="metodoEstimativa" onchange="alternarCampos()">
-            <option value="reserva">Último traço / Reserva baixa (~7,5 L)</option>
-            <option value="autonomia">Pela Autonomia (km) e Consumo (km/l)</option>
-            <option value="barras">Por traços do marcador (0 a 8)</option>
-            <option value="manual">Digitar litros restantes manualmente</option>
-          </select>
+        <div class="metric tot">
+          <span>Total a Abastecer</span>
+          <strong id="resTotal">-- L</strong>
         </div>
-
-        <div id="campoAutonomia" class="grid-2" style="display:none; gap:10px;">
-          <div class="form-group">
-            <label for="autonomiaKm">Autonomia (km)</label>
-            <input type="number" id="autonomiaKm" value="160" min="0" oninput="calcularAbastecimento()" />
-          </div>
-          <div class="form-group">
-            <label for="consumoKml">Média (km/l)</label>
-            <input type="number" id="consumoKml" value="6.8" step="0.1" min="1" oninput="calcularAbastecimento()" />
-          </div>
-        </div>
-
-        <div id="campoBarras" class="form-group" style="display:none;">
-          <label for="barrasAtuais">Traços acesos no marcador (0 a 8)</label>
-          <input type="number" id="barrasAtuais" value="1" min="0" max="8" oninput="calcularAbastecimento()" />
-        </div>
-
-        <div id="campoManual" class="form-group" style="display:none;">
-          <label for="litrosRestantes">Litros restantes estimados (L)</label>
-          <input type="number" id="litrosRestantes" value="7.5" step="0.5" min="0" max="48" oninput="calcularAbastecimento()" />
-        </div>
-
-        <button class="btn btn-primary" type="button" onclick="calcularAbastecimento()">
-          Atualizar Cálculo
-        </button>
       </div>
 
-      <!-- Fotos do Painel -->
-      <div class="card">
-        <h2>Fotos do Painel (Opcional)</h2>
-        <div class="dropzone" onclick="document.getElementById('fileInput').click()">
-          <p><strong>Toque aqui para tirar foto ou escolher imagem</strong></p>
-          <small>Cluster (consumo/nível) ou multimídia (autonomia)</small>
-          <input type="file" id="fileInput" accept="image/*" multiple hidden />
-        </div>
-        <div class="preview-grid" id="previewGrid"></div>
-        <button class="btn btn-secondary" type="button" onclick="processarImagens()">
-          Ler Números da Foto (OCR)
-        </button>
-        <div class="status-ocr" id="ocrStatus"></div>
-      </div>
-    </div>
-
-    <!-- Detalhes e Proporção -->
-    <div class="card">
-      <h2>Resumo para o Frentista</h2>
       <div class="bar-wrap" title="Proporção do abastecimento">
         <div class="bar-gas" id="barGas" style="width: 31.25%;"></div>
         <div class="bar-eth" id="barEth" style="width: 68.75%;"></div>
       </div>
+
       <div class="notes" id="resDetalhes"></div>
-    </div>
-  </div>
+    </section>
+  </main>
 
   <script>
-    const fileInput = document.getElementById('fileInput');
-    const previewGrid = document.getElementById('previewGrid');
-    let arquivosSelecionados = [];
-
-    fileInput.addEventListener('change', (e) => {
-      arquivosSelecionados = Array.from(e.target.files);
-      previewGrid.innerHTML = '';
-      arquivosSelecionados.forEach((file) => {
-        const reader = new FileReader();
-        reader.onload = (ev) => {
-          const img = document.createElement('img');
-          img.src = ev.target.result;
-          previewGrid.appendChild(img);
-        };
-        reader.readAsDataURL(file);
-      });
-    });
+    function lerNumero(id, padrao) {
+      const el = document.getElementById(id);
+      if (!el) return padrao;
+      const raw = String(el.value || '').replace(',', '.').trim();
+      if (raw === '') return padrao;
+      const num = parseFloat(raw);
+      return Number.isFinite(num) ? num : padrao;
+    }
 
     function definirGasAlvo(litros) {
       document.getElementById('gasAlvo').value = litros;
@@ -472,64 +354,10 @@
       calcularAbastecimento();
     }
 
-    function preProcessarImagem(file) {
-      return new Promise((resolve) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          const ctx = canvas.getContext('2d');
-          canvas.width = img.width * 1.4;
-          canvas.height = img.height * 1.4;
-          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-
-          const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const data = imgData.data;
-          for (let i = 0; i < data.length; i += 4) {
-            const gray = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
-            const contrast = gray > 125 ? 255 : gray * 0.6;
-            data[i] = data[i + 1] = data[i + 2] = contrast;
-          }
-          ctx.putImageData(imgData, 0, 0);
-          resolve(canvas);
-        };
-        img.src = URL.createObjectURL(file);
-      });
-    }
-
-    async function processarImagens() {
-      const status = document.getElementById('ocrStatus');
-      if (!arquivosSelecionados.length) {
-        status.textContent = 'Selecione ao menos uma imagem do painel primeiro.';
-        return;
-      }
-
-      status.textContent = 'Lendo imagem no navegador... aguarde alguns segundos.';
-
-      let textoTotal = '';
-      for (const file of arquivosSelecionados) {
-        const canvasTratado = await preProcessarImagem(file);
-        const { data: { text } } = await Tesseract.recognize(canvasTratado, 'por');
-        textoTotal += ' ' + text;
-      }
-
-      const matchAutonomia = textoTotal.match(/(\d{2,3})\s*km(?!\/)/i);
-      const matchConsumo = textoTotal.match(/(\d{1,2}[.,]\d)\s*km\/l/i);
-
-      if (matchAutonomia || matchConsumo) {
-        document.getElementById('metodoEstimativa').value = 'autonomia';
-        alternarCampos();
-        if (matchAutonomia) document.getElementById('autonomiaKm').value = parseInt(matchAutonomia[1], 10);
-        if (matchConsumo) document.getElementById('consumoKml').value = parseFloat(matchConsumo[1].replace(',', '.'));
-        status.textContent = `Leitura concluída: Autonomia = ${matchAutonomia ? matchAutonomia[1] + ' km' : 'não identificada'}, Consumo = ${matchConsumo ? matchConsumo[1] + ' km/l' : 'não identificado'}.`;
-      } else {
-        status.textContent = 'Não foi possível ler os números pela foto. Selecione outra opção ou digite os valores.';
-      }
-      calcularAbastecimento();
-    }
-
     function calcularAbastecimento() {
-      const tanqueTotal = parseFloat(document.getElementById('tanqueTotal').value) || 48;
-      const gasAlvo = Math.min(tanqueTotal, Math.max(0, parseFloat(document.getElementById('gasAlvo').value) || 0));
+      const tanqueTotal = Math.max(1, lerNumero('tanqueTotal', 48));
+      const gasAlvo = Math.min(tanqueTotal, Math.max(0, lerNumero('gasAlvo', 15)));
+      const etanolAlvo = Math.max(0, tanqueTotal - gasAlvo);
       const propGas = gasAlvo / tanqueTotal;
       const propEth = 1 - propGas;
 
@@ -539,19 +367,22 @@
       if (metodo === 'reserva') {
         restante = 7.5;
       } else if (metodo === 'autonomia') {
-        const auto = parseFloat(document.getElementById('autonomiaKm').value) || 0;
-        const kml = parseFloat(document.getElementById('consumoKml').value) || 6.8;
-        restante = Math.min(tanqueTotal, Math.max(0, auto / kml));
+        const auto = Math.max(0, lerNumero('autonomiaKm', 160));
+        const kml = Math.max(0.1, lerNumero('consumoKml', 6.8));
+        restante = Math.min(tanqueTotal, auto / kml);
       } else if (metodo === 'barras') {
-        const barras = parseFloat(document.getElementById('barrasAtuais').value) || 0;
+        const barras = Math.min(8, Math.max(0, lerNumero('barrasAtuais', 1)));
         restante = (barras / 8) * tanqueTotal;
       } else if (metodo === 'manual') {
-        restante = parseFloat(document.getElementById('litrosRestantes').value) || 0;
+        restante = Math.min(tanqueTotal, Math.max(0, lerNumero('litrosRestantes', 7.5)));
       }
 
       const aCompletar = Math.max(0, tanqueTotal - restante);
       const litrosGas = aCompletar * propGas;
       const litrosEth = aCompletar * propEth;
+
+      document.getElementById('badgeTopo').textContent =
+        `Tanque: ${tanqueTotal} L • Alvo: ${gasAlvo} L Gas / ${etanolAlvo.toFixed(1)} L Etanol`;
 
       document.getElementById('resGasolina').textContent = `${litrosGas.toFixed(1)} L`;
       document.getElementById('resEtanol').textContent = `${litrosEth.toFixed(1)} L`;
@@ -561,12 +392,13 @@
       document.getElementById('barEth').style.width = `${(propEth * 100).toFixed(1)}%`;
 
       document.getElementById('resDetalhes').innerHTML = `
-        <strong>Proporção configurada:</strong> ${(propGas * 100).toFixed(1)}% Gasolina (${gasAlvo} L no tanque cheio) + ${(propEth * 100).toFixed(1)}% Etanol.<br>
+        <strong>Proporção configurada:</strong> ${(propGas * 100).toFixed(1)}% Gasolina (${gasAlvo.toFixed(1)} L no tanque cheio) + ${(propEth * 100).toFixed(1)}% Etanol.<br>
         <strong>Combustível estimado no tanque agora:</strong> ~${restante.toFixed(1)} L.<br>
         <strong>Na bomba:</strong> Abasteça primeiro <strong>${litrosGas.toFixed(1)} L de Gasolina</strong> e complete o restante (cerca de <strong>${litrosEth.toFixed(1)} L</strong>) com <strong>Etanol</strong> até o desarme automático do bico.
       `;
     }
 
+    document.addEventListener('DOMContentLoaded', calcularAbastecimento);
     calcularAbastecimento();
   </script>
 </body>
